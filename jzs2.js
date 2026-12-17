@@ -20,8 +20,7 @@ var f2=el("link");f2.rel="icon";f2.type="image/png";f2.sizes="48x48";f2.href="da
 try{if(lang==="es"){var sub=qa('.jz-nav ul[id^="jz-sub"]').filter(function(u){return/catastro/i.test(u.textContent)})[0];
 if(sub&&!q(".jz-sub-h",sub)){var first=sub.firstChild;
 function head(txt){var li=el("li","jz-sub-h",txt);li.setAttribute("role","presentation");return li}
-sub.insertBefore(head(g("tools")),first);
-[["Checklist: documentos para pedir una hipoteca","/blog/checklist-documentos-hipoteca/"],["Checklist: papeles para vender tu casa","/blog/checklist-papeles-vender-casa/"],["Checklist para visitar un piso","/blog/checklist-visitar-piso/"]].forEach(function(x){var li=el("li");var a=el("a",null,x[0]);a.href=x[1];li.appendChild(a);sub.insertBefore(li,first)});
+[["Hipotecas",[["Checklist: documentos para pedir una hipoteca","/blog/checklist-documentos-hipoteca/"],["Calculadora de hipoteca","/blog/checklist-documentos-hipoteca/#jz-c-hipoteca"]]],["Comprar",[["Checklist para visitar un piso","/blog/checklist-visitar-piso/"],["Calculadora de gastos de compra","/blog/checklist-documentos-hipoteca/#jz-c-gastos"]]],["Vender",[["Checklist: papeles para vender tu casa","/blog/checklist-papeles-vender-casa/"],["¿Cuánto me queda al vender?","/blog/checklist-papeles-vender-casa/#jz-c-venta"]]]].forEach(function(gr){sub.insertBefore(head(gr[0]),first);gr[1].forEach(function(x){var li=el("li");var a=el("a",null,x[0]);a.href=x[1];li.appendChild(a);sub.insertBefore(li,first)})});
 sub.insertBefore(head(g("official")),first)}}}catch(e){}
 /* 3 · captación: portada con formulario visible */
 try{var frm=q("#frmCaptacion"),art=q("#seccionInterna");
