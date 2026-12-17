@@ -88,3 +88,66 @@ function fix(){
 }
 fix();setTimeout(fix,1500);setTimeout(fix,4000);
 })();
+
+/* ===== jzs5 · 17/12/2026 tarde ===== */
+(function(){if(window.__jzs5)return;window.__jzs5=1;
+var es=(document.documentElement.lang||'es').slice(0,2)==='es',A='https://cdn.jsdelivr.net/gh/OrellanaLIX/PFG_JerezSurInmobiliaria@25eef96/img/';
+function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function hide(e){e&&e.classList.add('jz-hide')}
+/* favicon oficial */
+function fav(){qa('link[rel~=icon],link[rel=apple-touch-icon],link[rel=shortcut icon]').forEach(function(l){l.parentNode.removeChild(l)});[['icon','32',A+'favicon-32.png'],['icon','48',A+'favicon-48.png'],['icon','192',A+'favicon-192.png'],['apple-touch-icon','180',A+'favicon-180.png']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.type='image/png';l.sizes=a[1]+'x'+a[1];l.href=a[2];document.head.appendChild(l)})}
+/* textos de menú */
+function menu(){
+ qa('a').forEach(function(a){var t=a.textContent.trim();
+  if(/^¿?\s*quiere vender o alquilar\s*\??$/i.test(t)&&es){a.textContent='Vende o alquila tu vivienda'}
+  var h=a.getAttribute('href')||'';
+  if(/\/aboutus\/?$/.test(h)&&/^(la empresa|about us|the company)$/i.test(t)){a.textContent=es?'Sobre nosotros':'About us'}
+  if(/^\/blog\/?$/.test(h)){var li=a.closest('li');hide(li||a)}
+ });
+ qa('.jz-nav > ul > li > a, .jz-nav > ul > li > button').forEach(function(a){if(/tr[aá]mites/i.test(a.textContent)){var n=[].slice.call(a.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()})[0];if(n)n.textContent=es?'Herramientas ':'Tools ';else if(!a.children.length)a.textContent=es?'Herramientas':'Tools'}});
+ qa('.jz-sub-h').forEach(function(h){if(/nuestras herramientas/i.test(h.textContent))h.textContent=es?'Checklists':'Checklists'});
+ if(/\/aboutus\/?$/.test(location.pathname)){qa('#seccionInterna>h2,main h1,main h2').slice(0,2).forEach(function(h){if(/^la empresa$/i.test(h.textContent.trim()))h.textContent=es?'Sobre nosotros':'About us'})}
+ qa('main a[href="/blog/"],footer a[href="/blog/"]').forEach(function(a){hide(a.closest('li')||a)});
+}
+if(/^\/blog\/?$/.test(location.pathname)){location.replace('/');return}
+/* referencia en búsqueda avanzada */
+function refAdv(){var f=q('#buscadorAvanzado form');if(!f||q('[name=ref]',f))return;var l=document.createElement('div');l.className='line labelHorizontal';l.innerHTML='<label for="jz-ref">'+(es?'Referencia:':'Reference:')+'</label><div><input id="jz-ref" name="ref" type="text" maxlength="20" autocomplete="off" placeholder="'+(es?'Ejemplo: PIS2609':'e.g. PIS2609')+'"></div>';var first=q('.line',f);first.parentNode.insertBefore(l,first)}
+/* galería propia */
+var galTry=0;
+function gal(){var fr=q('.fotorama');if(!fr||q('.jz-gal'))return;var f=null;try{f=window.jQuery(fr).data('fotorama')}catch(e){}
+ if(!f||!f.data||!f.data.length){if(galTry++<12)setTimeout(gal,500);return}
+ var items=f.data.map(function(x){return{s:x.img||x.full,f:x.full||x.img,t:x.thumb||x.img}}),i=0;
+ var box=q('#sliderPropiedad'),g=document.createElement('div');g.className='jz-gal';
+ g.innerHTML='<div class="jz-gal__main"><img alt="" decoding="async"><button type="button" class="jz-gal__nav jz-gal__nav--p" aria-label="'+(es?'Foto anterior':'Previous photo')+'">&#8249;</button><button type="button" class="jz-gal__nav jz-gal__nav--n" aria-label="'+(es?'Foto siguiente':'Next photo')+'">&#8250;</button><span class="jz-gal__count" aria-live="polite"></span></div><div class="jz-gal__thumbs"></div>';
+ var main=q('.jz-gal__main',g),img=q('img',main),cnt=q('.jz-gal__count',g),th=q('.jz-gal__thumbs',g);
+ items.forEach(function(it,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(es?'Ver foto ':'Photo ')+(n+1));b.innerHTML='<img alt="" loading="lazy" width="92" height="68">';q('img',b).src=it.t;b.onclick=function(){go(n)};th.appendChild(b)});
+ function go(n){i=(n+items.length)%items.length;img.onload=function(){img.classList.toggle('is-portrait',img.naturalHeight>img.naturalWidth)};img.src=items[i].s;img.alt=(es?'Foto ':'Photo ')+(i+1)+'/'+items.length;cnt.textContent=(i+1)+' / '+items.length;qa('button',th).forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});var cb=th.children[i];if(cb)th.scrollTo({left:cb.offsetLeft-th.clientWidth/2+cb.clientWidth/2,behavior:'smooth'});var nx=new Image();nx.src=items[(i+1)%items.length].s}
+ q('.jz-gal__nav--p',g).onclick=function(){go(i-1)};q('.jz-gal__nav--n',g).onclick=function(){go(i+1)};
+ var sx=0;main.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});main.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(i+(d<0?1:-1))});
+ g.tabIndex=0;g.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+ img.onclick=function(){var lb=document.createElement('div');lb.className='jz-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.innerHTML='<img alt=""><button class="x" aria-label="'+(es?'Cerrar':'Close')+'">&times;</button><button class="p" aria-label="'+(es?'Anterior':'Previous')+'">&#8249;</button><button class="n" aria-label="'+(es?'Siguiente':'Next')+'">&#8250;</button>';var li=q('img',lb);function sh(){li.src=items[i].f;li.alt=img.alt}sh();function cl(){document.removeEventListener('keydown',kd);lb.parentNode&&lb.parentNode.removeChild(lb)}function kd(e){if(e.key==='Escape')cl();if(e.key==='ArrowLeft'){go(i-1);sh()}if(e.key==='ArrowRight'){go(i+1);sh()}}q('.x',lb).onclick=cl;q('.p',lb).onclick=function(){go(i-1);sh()};q('.n',lb).onclick=function(){go(i+1);sh()};lb.addEventListener('click',function(e){if(e.target===lb)cl()});document.addEventListener('keydown',kd);document.body.appendChild(lb);q('.x',lb).focus()};
+ var wrap=q('.fotorama',box);hide(wrap);box.insertBefore(g,wrap);
+ var etq=q('#etiqueta'),dl=q('.descuento_label');if(etq||dl){var o=etq||document.createElement('div');if(!etq){o.id='etiqueta'}if(dl)o.appendChild(dl);main.appendChild(o)}
+ go(0);
+}
+/* mapa aproximado */
+function zona(){var m=q('#mapa[data-lat]'),tab=q('#liMapa');if(!tab)return;var lat=parseFloat(m&&m.getAttribute('data-lat')),lng=parseFloat(m&&m.getAttribute('data-lng'));
+ if(!m||!isFinite(lat)||!isFinite(lng)||(!lat&&!lng)){hide(tab);var gm=q('#googleMaps');hide(gm);return}
+ hide(m);var cont=q('#googleMaps'),done=false;
+ function build(){if(done||!window.L)return;done=true;var el=document.createElement('div');el.id='jz-zona';cont.appendChild(el);
+  var s=0,k=String(lat)+String(lng);for(var n=0;n<k.length;n++)s=(s*31+k.charCodeAt(n))>>>0;var ang=(s%360)*Math.PI/180,d=90+(s%90);
+  var c=[lat+(d*Math.cos(ang))/111320,lng+(d*Math.sin(ang))/(111320*Math.cos(lat*Math.PI/180))];
+  var map=L.map(el,{scrollWheelZoom:false}).setView(c,15);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  L.circle(c,{radius:450,color:'#053f8a',weight:2,fillColor:'#1a6bff',fillOpacity:.16}).addTo(map);
+  var n=document.createElement('p');n.className='jz-zona-note';n.textContent=es?'Zona aproximada. Te damos la dirección exacta al concertar la visita.':'Approximate area. We give the exact address when arranging the visit.';cont.appendChild(n);setTimeout(function(){map.invalidateSize()},120);setTimeout(function(){map.invalidateSize()},600)}
+ var a=q('a',tab);a&&a.addEventListener('click',function(){setTimeout(build,60)});
+}
+/* contraste en .etiqueta */
+function lum(c){c=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function rgb(s){return (s.match(/[\d.]+/g)||[]).slice(0,3).map(Number)}
+function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function etqc(){qa('.etiqueta').forEach(function(t){var cs=getComputedStyle(t),f=rgb(cs.color),b=rgb(cs.backgroundColor);if(f.length<3||b.length<3)return;if(cr(f,b)<4.5)t.style.setProperty('color',cr([10,42,92],b)>=cr([255,255,255],b)?'#0a2a5c':'#fff','important')})}
+function run(){fav();menu();refAdv();etqc()}
+run();setTimeout(run,800);setTimeout(run,2500);
+gal();zona();
+})();

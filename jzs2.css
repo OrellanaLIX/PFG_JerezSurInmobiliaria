@@ -121,3 +121,47 @@ html.jzs2 *{transition-property:color,background-color,border-color,box-shadow,t
  .gdprcookie button{min-height:44px!important;font-size:14px!important}
 }
 @media (pointer:coarse){html.jzs2 .jz-nav a,html.jzs2 .jz-nav button{min-height:44px}}
+
+/* ===== v2.3 · 17/12/2026 tarde ===== */
+/* etiqueta y descuento modernos */
+html.jzs2 #etiqueta{position:absolute!important;top:14px!important;left:14px!important;z-index:6!important;display:flex!important;gap:8px;align-items:center;margin:0!important;padding:0!important}
+html.jzs2 #etiqueta .etiqueta{border:0!important;border-radius:999px!important;padding:7px 14px!important;font-size:.72rem!important;font-weight:800!important;letter-spacing:.07em!important;line-height:1!important;box-shadow:0 4px 14px rgba(10,42,92,.28)!important;display:inline-block!important}
+html.jzs2 .descuento_label{position:static!important;width:auto!important;height:auto!important;border-radius:999px!important;background:var(--vd,#2e8b2e)!important;color:#fff!important;padding:7px 12px!important;font-size:.8rem!important;font-weight:800!important;line-height:1!important;box-shadow:0 4px 14px rgba(10,42,92,.28)}
+/* galería propia */
+html.jzs2 .jz-gal{display:grid;gap:12px;width:100%}
+html.jzs2 .jz-gal__main{position:relative;aspect-ratio:4/3;background:#eef3fb;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,42,92,.14)}
+html.jzs2 .jz-gal__main>img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+html.jzs2 .jz-gal__main>img.is-portrait{object-fit:contain}
+html.jzs2 .jz-gal button{font:inherit;cursor:pointer}
+html.jzs2 .jz-gal__nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0a2a5c;font-size:1.5rem;line-height:1;box-shadow:0 4px 14px rgba(10,42,92,.3);display:grid;place-items:center}
+html.jzs2 .jz-gal__nav--p{left:12px}html.jzs2 .jz-gal__nav--n{right:12px}
+html.jzs2 .jz-gal__count{position:absolute;right:12px;bottom:12px;background:rgba(10,42,92,.85);color:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700}
+html.jzs2 .jz-gal__thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+html.jzs2 .jz-gal__thumbs button{flex:0 0 auto;width:92px;height:68px;padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:#eef3fb;scroll-snap-align:start}
+html.jzs2 .jz-gal__thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+html.jzs2 .jz-gal__thumbs button[aria-current=true]{border-color:#2e8b2e}
+.jz-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,15,35,.94);display:grid;place-items:center;padding:20px}
+.jz-lb img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}
+.jz-lb button{position:absolute;background:rgba(255,255,255,.95);color:#0a2a5c;border:0;border-radius:50%;width:48px;height:48px;font-size:1.6rem;cursor:pointer}
+.jz-lb .x{top:16px;right:16px}.jz-lb .p{left:16px;top:50%}.jz-lb .n{right:16px;top:50%}
+/* mapa aproximado */
+html.jzs2 #jz-zona{height:420px;border-radius:18px;overflow:hidden;border:1px solid var(--ln,#dbe3f0)}
+html.jzs2 .jz-zona-note{margin:10px 2px 0;color:var(--mu,#51607a);font-size:.95rem}
+/* contacto: dos columnas */
+html.jzs2 main article#contacto.jz-contact{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:28px 40px!important;align-items:start!important;padding-bottom:72px!important}
+html.jzs2 #contacto.jz-contact>h2{grid-column:1/-1!important}
+html.jzs2 #contacto.jz-contact .jz-mapbox{grid-column:1/-1!important;grid-row:2!important}
+html.jzs2 #contacto.jz-contact .sucursales{grid-column:1!important;grid-row:3!important}
+html.jzs2 #contacto.jz-contact #frmContact{grid-column:2!important;grid-row:3!important;margin:0!important;width:100%!important}
+html.jzs2 main section:has(#contacto){padding-bottom:40px}
+@media (max-width:900px){html.jzs2 main article#contacto.jz-contact{grid-template-columns:1fr!important}html.jzs2 #contacto.jz-contact .sucursales,html.jzs2 #contacto.jz-contact #frmContact{grid-column:1!important}html.jzs2 #contacto.jz-contact .sucursales{grid-row:3!important}html.jzs2 #contacto.jz-contact #frmContact{grid-row:4!important}}
+/* captación: columna izquierda fija al bajar */
+html.jzs2 .jz-sellhero{position:sticky!important;top:110px;align-self:start}
+@media (max-width:900px){html.jzs2 .jz-sellhero{position:static!important}}
+/* sobre nosotros: tarjetas */
+html.jzs2 .jz-ab__cards{counter-reset:abc;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+html.jzs2 .jz-ab__cards article{counter-increment:abc;position:relative;background:#fff!important;border:1px solid var(--ln,#dbe3f0);border-top:1px solid var(--ln,#dbe3f0)!important;border-radius:22px!important;padding:28px 28px 28px 92px!important;box-shadow:0 8px 24px rgba(10,42,92,.08);min-height:0}
+html.jzs2 .jz-ab__cards article::before{content:counter(abc,decimal-leading-zero);position:absolute;left:24px;top:26px;width:50px;height:50px;border-radius:14px;background:var(--vd,#2e8b2e);color:#fff;font-weight:800;font-size:1.1rem;display:grid;place-items:center}
+html.jzs2 .jz-ab__cards article h2{font-size:1.25rem!important;margin:2px 0 10px!important;border:0!important;padding:0!important}
+html.jzs2 .jz-ab__cards article p{font-size:1.02rem;line-height:1.6;margin:0}
+@media (max-width:900px){html.jzs2 .jz-ab__cards{grid-template-columns:1fr!important}html.jzs2 .jz-ab__cards article{padding:24px 20px 24px 84px!important}}
