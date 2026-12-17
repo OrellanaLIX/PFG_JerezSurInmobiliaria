@@ -227,3 +227,9 @@ html.jzs2 .jz-share__pop[hidden]{display:none}
 html.jzs2 .jz-share__pop a,html.jzs2 .jz-share__pop button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#0a2a5c;font:600 .9rem/1 inherit;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
 html.jzs2 .jz-share__pop a:hover,html.jzs2 .jz-share__pop button:hover{background:#eef3fb}
 html.jzs2 .jz-share__pop i{width:22px;text-align:center;font-size:1.1rem}
+
+html.jzs2 li.printPage>a,html.jzs2 li.calculator>a,html.jzs2 .jz-share__btn{font-size:.85rem!important;font-weight:600!important;font-family:inherit!important;line-height:1!important}
+html.jzs2 .jz-share__pop a,html.jzs2 .jz-share__pop button{font-size:.9rem!important;font-weight:600!important;font-family:inherit!important;line-height:1!important;background:none!important;color:#0a2a5c!important;box-shadow:none!important;border:0!important}
+html.jzs2 .jz-share__pop a:hover,html.jzs2 .jz-share__pop button:hover{background:#eef3fb!important}
+html.jzs2 .jz-share__pop i{display:inline-block!important;width:22px!important;height:22px!important;font-size:18px!important;line-height:22px!important;text-align:center;color:#053f8a!important;margin:0!important;padding:0!important}
+html.jzs2 .jz-share__pop span{font-size:.9rem}
