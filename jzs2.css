@@ -233,3 +233,4 @@ html.jzs2 .jz-share__pop a,html.jzs2 .jz-share__pop button{font-size:.9rem!impor
 html.jzs2 .jz-share__pop a:hover,html.jzs2 .jz-share__pop button:hover{background:#eef3fb!important}
 html.jzs2 .jz-share__pop i{display:inline-block!important;width:22px!important;height:22px!important;font-size:18px!important;line-height:22px!important;text-align:center;color:#053f8a!important;margin:0!important;padding:0!important}
 html.jzs2 .jz-share__pop span{font-size:.9rem}
+html.jzs2 .jz-foot h2::after,html.jzs2 .jz-foot h2 i,html.jzs2 .jz-foot h2 svg,html.jzs2 .jz-foot summary::after{color:#fff!important;border-color:#fff!important;fill:#fff!important}
