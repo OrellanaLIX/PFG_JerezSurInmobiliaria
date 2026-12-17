@@ -166,3 +166,13 @@ function run(){
 }
 run();setTimeout(run,800);setTimeout(run,2500);
 })();
+
+/* ===== jzs7 · SEO: canonical y un solo H1 ===== */
+(function(){if(window.__jzs7)return;window.__jzs7=1;
+function run(){
+ var hs=[].slice.call(document.querySelectorAll('h1'));
+ if(hs.length>1){hs.forEach(function(h){if(getComputedStyle(h).display==='none'&&document.querySelectorAll('h1').length>1){var d=document.createElement('div');d.className=h.className+' jz-hide';d.innerHTML=h.innerHTML;h.parentNode.replaceChild(d,h)}})}
+ if(!document.querySelector('link[rel=canonical]')){var u=new URL(location.href);['v','m','fbclid','gclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){u.searchParams.delete(k)});u.hash='';u.protocol='https:';u.hostname=u.hostname.replace(/^jerezsur\.com$/,'www.jerezsur.com');var l=document.createElement('link');l.rel='canonical';l.href=u.toString();document.head.appendChild(l)}
+}
+run();setTimeout(run,1500);
+})();
