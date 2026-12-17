@@ -104,3 +104,4 @@ html.jzs2 #contacto #frmContact fieldset{border:0;margin:0;padding:0}
 html.jzs2 .jz-nav .jz-sub-h{padding:10px 12px 4px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
 /* utilidad */
 html.jzs2 .jz-hide{display:none!important}
+html.jzs2 main .jz-hide,html.jzs2 main .texto.jz-hide,html.jzs2 main article .texto.jz-hide{display:none!important}
