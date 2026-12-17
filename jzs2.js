@@ -74,3 +74,16 @@ if(suc&&!q(".jz-contact-acts",suc)){var wb=q(".jz-cta .jz-btn--wa"),cb=q(".jz-ct
 ac.innerHTML='<p class="jz-hours"><strong>'+g("hours")+':</strong> '+g("hoursV")+"</p>"+(wb?'<a class="jz-btn jz-btn--wa" href="'+wb.getAttribute("href")+'" target="_blank" rel="noopener">'+g("wa")+"</a>":"")+'<a class="jz-btn jz-btn--sec" href="tel:+34956331106">'+g("call")+" · 956 33 11 06</a>";
 suc.appendChild(ac)}}}catch(e){}
 }catch(e){}})();
+
+/* ===== jzs4 · auditoría 17/12/2026 ===== */
+(function(){if(window.__jzs4)return;window.__jzs4=1;
+function lum(c){c=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function rgb(s){return (s.match(/[\d.]+/g)||[]).slice(0,3).map(Number)}
+function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function fix(){
+ document.querySelectorAll('.jz-tag').forEach(function(t){var cs=getComputedStyle(t),f=rgb(cs.color),b=rgb(cs.backgroundColor);if(f.length<3||b.length<3)return;if(cr(f,b)<4.5){var d=[10,42,92],w=[255,255,255];t.style.setProperty('color',cr(d,b)>=cr(w,b)?'#0a2a5c':'#fff','important')}});
+ document.querySelectorAll('input:not([type=hidden]):not([type=submit]),select,textarea').forEach(function(i){if((i.labels&&i.labels.length)||i.getAttribute('aria-label'))return;var p=i.closest('li,.line,label,div'),t=(p&&p.textContent||i.placeholder||i.name||'').replace(/\s+/g,' ').trim().slice(0,60);if(t)i.setAttribute('aria-label',t)});
+ document.querySelectorAll('img:not([alt])').forEach(function(i){i.setAttribute('alt','')});
+}
+fix();setTimeout(fix,1500);setTimeout(fix,4000);
+})();

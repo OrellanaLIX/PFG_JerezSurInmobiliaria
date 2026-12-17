@@ -105,3 +105,19 @@ html.jzs2 .jz-nav .jz-sub-h{padding:10px 12px 4px;font-size:.78rem;font-weight:8
 /* utilidad */
 html.jzs2 .jz-hide{display:none!important}
 html.jzs2 main .jz-hide,html.jzs2 main .texto.jz-hide,html.jzs2 main article .texto.jz-hide{display:none!important}
+
+/* ===== v2.2 · auditoría 17/12/2026 ===== */
+html.jzs2 :focus-visible{outline:3px solid #1a6bff!important;outline-offset:2px!important}
+html.jzs2 a,html.jzs2 button,html.jzs2 input,html.jzs2 select,html.jzs2 label{touch-action:manipulation}
+html.jzs2 h1,html.jzs2 h2,html.jzs2 h3{text-wrap:balance}
+html.jzs2 *{transition-property:color,background-color,border-color,box-shadow,transform,opacity}
+@media (prefers-reduced-motion:reduce){html.jzs2 *,html.jzs2 *::before,html.jzs2 *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* banner de cookies compacto (antes tapaba la portada y era el LCP) */
+.gdprcookie{opacity:1!important;background:#fff!important;box-shadow:0 -6px 28px rgba(10,42,92,.25)!important;color:#0a2a5c!important}
+@media (max-width:760px){
+ .gdprcookie{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:none!important;max-height:46vh!important;overflow-y:auto!important;border-radius:16px 16px 0 0!important;padding:14px 16px!important;font-size:13px!important;line-height:1.4!important;transform:none!important;margin:0!important}
+ .gdprcookie h2{font-size:16px!important;margin:0 0 6px!important}
+ .gdprcookie p{font-size:13px!important;line-height:1.4!important;margin:0 0 6px!important}
+ .gdprcookie button{min-height:44px!important;font-size:14px!important}
+}
+@media (pointer:coarse){html.jzs2 .jz-nav a,html.jzs2 .jz-nav button{min-height:44px}}
