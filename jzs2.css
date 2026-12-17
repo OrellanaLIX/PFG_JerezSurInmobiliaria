@@ -3,3 +3,102 @@ html.jzs2 main article{display:block!important;min-width:0;max-width:100%}html.j
 
 /* Listado: el contenedor #offers heredaba márgenes de Inmoweb (277px/377px) y se estrechaba, pisando el filtro */
 html.jzs2 #offers{margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
+
+/* ===== v2.1 · mejoras 17/12/2026 ===== */
+/* contenedores que heredaban anchos y floats de Inmoweb */
+html.jzs2 #content{width:100%!important;max-width:100%!important}
+html.jzs2 #content>section{width:100%!important;max-width:100%!important;min-width:0;display:block}
+/* 2 · sin búsqueda por referencia */
+html.jzs2 #refForm,html.jzs2 .jz-sextra #refForm{display:none!important}
+html.jzs2 .jz-sextra{border-top:0;margin-top:8px;padding-top:0;justify-content:flex-end}
+/* 3 · ficha de inmueble */
+html.jzs2 .breadcrumbs{float:none!important;width:auto!important;height:auto!important;clear:both;margin:0!important}
+html.jzs2 .breadcrumbs li{float:none!important;width:auto!important;height:auto!important}
+html.jzs2 #ficha{clear:both}
+html.jzs2 #ficha .header{margin-top:6px}
+html.jzs2 #ficha .headerTitulo{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:flex-end!important;gap:12px 24px;border-bottom:2px solid var(--ln);padding:0 0 14px!important;margin:0 0 6px}
+html.jzs2 #ficha .headerLeft,html.jzs2 #ficha .headerRight{float:none!important;width:auto!important}
+html.jzs2 #ficha .headerLeft h1{margin:0 0 6px!important}
+html.jzs2 #ficha .headerRight .precio{white-space:nowrap;border:0!important;margin:0;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.1}
+html.jzs2 #ficha .actionBar{margin:10px 0 0}
+html.jzs2 #ficha .colIzq,html.jzs2 #ficha .colDch{display:flex!important;flex-direction:column;gap:24px;width:auto!important;max-width:100%!important;min-width:0!important}
+html.jzs2 #ficha .groupTabs,html.jzs2 #ficha .sliderPropiedad,html.jzs2 #ficha .fotorama{width:100%!important;max-width:100%!important}
+html.jzs2 #ficha .groupTabs{overflow:hidden}
+html.jzs2 #tabsDetails{display:flex!important;gap:8px;height:auto!important;margin:0 0 12px!important;padding:0!important;list-style:none;border:0!important}
+html.jzs2 #tabsDetails li{float:none!important;height:auto!important;width:auto!important;margin:0!important}
+html.jzs2 #tabsDetails li a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--ln);border-radius:10px;background:#fff;font-weight:700;text-decoration:none!important}
+html.jzs2 #tabsDetails li.activo a{background:var(--az);color:#fff!important;border-color:var(--az)}
+html.jzs2 #etiqueta{position:absolute!important;top:70px!important;left:10px!important;z-index:3;width:auto!important}
+html.jzs2 #ficha .colDch .line{float:none!important;width:auto!important;clear:both}
+html.jzs2 #ficha .groupTabs>ul>li{float:none!important}
+/* 5 · casillas de consentimiento */
+html.jzs2 main form .line.checkbox{display:flex!important;align-items:flex-start;gap:12px;float:none!important;width:100%!important;max-width:100%!important;clear:both;margin:0 0 12px!important;padding:0!important}
+html.jzs2 main form .line.checkbox input[type=checkbox]{flex:none;float:none!important;position:static!important;opacity:1!important;width:26px!important;height:26px!important;min-height:0!important;margin:1px 0 0!important}
+html.jzs2 main form .line.checkbox>p,html.jzs2 main form .line.checkbox>label{flex:1 1 0;min-width:0;float:none!important;width:auto!important;margin:0!important;padding:0!important;font-size:1rem!important;line-height:1.5}
+html.jzs2 main form .line.captcha,html.jzs2 main form .line.button{float:none!important;width:100%!important;clear:both}
+/* 4 · vender o alquilar */
+html.jzs2 #seccionInterna.jz-sell{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:start;padding-top:12px}
+html.jzs2 .jz-sellhero{grid-column:1;grid-row:1}
+html.jzs2 #seccionInterna.jz-sell #frmCaptacion{grid-column:2;grid-row:1;margin:0;width:100%!important;float:none!important}
+html.jzs2 #seccionInterna.jz-sell .jz-why{grid-column:1/-1;grid-row:2;margin:28px 0 0}
+html.jzs2 .jz-sellhero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:0 0 16px}
+html.jzs2 .jz-sellhero .jz-lead{font-size:1.2rem;max-width:46ch;margin:0 0 20px}
+html.jzs2 .jz-sellhero ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+html.jzs2 .jz-sellhero li{position:relative;padding-left:44px;font-weight:700;color:var(--az2);min-height:30px;display:flex;align-items:center;margin:0}
+html.jzs2 .jz-sellhero li::before{content:"\2713";position:absolute;left:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--vd);color:#fff;display:grid;place-items:center;font-weight:900}
+html.jzs2 .jz-sellhero .jz-acts{display:flex;flex-wrap:wrap;gap:12px}
+html.jzs2 #seccionInterna.jz-sell .jz-short{border:3px solid var(--vd);box-shadow:0 14px 34px rgba(10,42,92,.16);margin:0 0 18px}
+html.jzs2 #seccionInterna.jz-sell .jz-short__t{color:var(--az2)}
+@media (max-width:900px){html.jzs2 #seccionInterna.jz-sell{grid-template-columns:1fr}html.jzs2 .jz-sellhero,html.jzs2 #seccionInterna.jz-sell #frmCaptacion,html.jzs2 #seccionInterna.jz-sell .jz-why{grid-column:1}html.jzs2 #seccionInterna.jz-sell #frmCaptacion{grid-row:2}html.jzs2 #seccionInterna.jz-sell .jz-why{grid-row:3}}
+/* 6 · consejos */
+html.jzs2 #content:has(#articulosBlog) .texto,html.jzs2 #content:has(#articulosBlog) .breadcrumbs{display:none!important}
+html.jzs2 #articulosBlog.jz-tips{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important;gap:16px!important}
+html.jzs2 #articulosBlog .jz-tip{border-radius:14px}
+html.jzs2 #articulosBlog .jz-tip__b{padding:14px 16px 16px;gap:6px}
+html.jzs2 #articulosBlog .jz-tip__t{font-size:1.05rem!important}
+html.jzs2 #articulosBlog .jz-tip__x{-webkit-line-clamp:2;font-size:.92rem}
+html.jzs2 #articulosBlog .jz-tip__m{font-size:.92rem}
+html.jzs2 .jz-tagbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+html.jzs2 .jz-tagbar button{min-height:44px;padding:6px 16px;border:2px solid var(--ln)!important;border-radius:999px;background:#fff!important;color:var(--az2)!important;font:700 .95rem/1 inherit;cursor:pointer}
+html.jzs2 .jz-tagbar button[aria-pressed="true"]{background:var(--az)!important;color:#fff!important;border-color:var(--az)!important}
+html.jzs2 .jz-tip[hidden]{display:none!important}
+html.jzs2 .jz-tip__tags{list-style:none;margin:0 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+html.jzs2 .jz-tip__tags li{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--vd);background:#eef7ec;border-radius:999px;padding:2px 10px;margin:0}
+/* 7 · la empresa */
+html.jzs2 #seccionInterna.jz-about-page>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:20px 0 18px}
+html.jzs2 .jz-ab{display:grid;gap:44px;margin:0 0 20px}
+html.jzs2 .jz-ab h2{font-size:clamp(1.15rem,2.2vw,1.4rem);margin:0 0 8px}
+html.jzs2 .jz-ab p{margin:0 0 .8em;max-width:none;text-align:left}
+html.jzs2 .jz-ab figure{margin:0}
+html.jzs2 .jz-ab img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 12px 30px rgba(10,42,92,.15)}
+html.jzs2 .jz-ab figcaption{margin-top:10px;color:var(--mu);font-size:.95rem}
+html.jzs2 .jz-ab figcaption p{margin:0}
+html.jzs2 .jz-ab__hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+html.jzs2 .jz-ab .jz-lead{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.5;color:var(--az2);font-weight:600}
+html.jzs2 .jz-ab__cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+html.jzs2 .jz-ab__cards article{background:var(--bg2);border-radius:18px;padding:22px;border-top:5px solid var(--vd)}
+html.jzs2 .jz-ab__split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+html.jzs2 .jz-ab blockquote{margin:0;padding:6px 0 6px 24px;border-left:6px solid var(--vd2);font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:800;line-height:1.3;color:var(--az2)}
+html.jzs2 .jz-ab blockquote p{margin:0}
+html.jzs2 .jz-ab__office{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+html.jzs2 .jz-ab__imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+html.jzs2 .jz-ab__big{font-size:1.3rem;font-weight:800;color:var(--vd)}
+html.jzs2 .jz-ab .jz-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+@media (max-width:900px){html.jzs2 .jz-ab__hero,html.jzs2 .jz-ab__split,html.jzs2 .jz-ab__office{grid-template-columns:1fr}html.jzs2 .jz-ab__imgs{grid-template-columns:1fr}}
+/* 8 · contacto */
+html.jzs2 #contacto>h2{grid-column:1/-1}
+html.jzs2 #contacto.jz-contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;align-items:start}
+html.jzs2 #contacto.jz-contact .datosContacto{display:contents!important}
+html.jzs2 #contacto .sucursales{grid-column:1;grid-row:2;float:none!important;width:auto!important;background:var(--bg2);border-radius:18px;padding:22px 24px}
+html.jzs2 #contacto .sucursales .sucursal,html.jzs2 #contacto .sucursales address{float:none!important;width:auto!important;margin:0!important}
+html.jzs2 #contacto .sucursales ul{list-style:none;margin:0;padding:0}
+html.jzs2 #contacto .sucursales li{margin:0 0 8px;font-size:1.05rem;float:none!important;width:auto!important}
+html.jzs2 #contacto .jz-contact-acts{display:grid;gap:10px;margin-top:14px}
+html.jzs2 #contacto .jz-hours{margin:0 0 4px}
+html.jzs2 #contacto .jz-mapbox{grid-column:1;grid-row:3;border-radius:18px;overflow:hidden;border:1px solid var(--ln)}
+html.jzs2 #contacto .jz-mapbox iframe{display:block;width:100%;height:380px;border:0}
+html.jzs2 #contacto #frmContact{grid-column:2;grid-row:2/span 2;float:none!important;width:auto!important;border:1px solid var(--ln);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(10,42,92,.08)}
+html.jzs2 #contacto #frmContact fieldset{border:0;margin:0;padding:0}
+@media (max-width:900px){html.jzs2 #contacto.jz-contact{grid-template-columns:1fr}html.jzs2 #contacto .sucursales,html.jzs2 #contacto .jz-mapbox,html.jzs2 #contacto #frmContact{grid-column:1}html.jzs2 #contacto .sucursales{grid-row:2}html.jzs2 #contacto #frmContact{grid-row:3}html.jzs2 #contacto .jz-mapbox{grid-row:4}}
+/* 9 · menú de trámites */
+html.jzs2 .jz-nav .jz-sub-h{padding:10px 12px 4px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
