@@ -95,7 +95,7 @@ var es=(document.documentElement.lang||'es').slice(0,2)==='es',A='https://cdn.js
 function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function hide(e){e&&e.classList.add('jz-hide')}
 /* favicon oficial */
-function fav(){qa('link[rel~=icon],link[rel=apple-touch-icon],link[rel=shortcut icon]').forEach(function(l){l.parentNode.removeChild(l)});[['icon','32',A+'favicon-32.png'],['icon','48',A+'favicon-48.png'],['icon','192',A+'favicon-192.png'],['apple-touch-icon','180',A+'favicon-180.png']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.type='image/png';l.sizes=a[1]+'x'+a[1];l.href=a[2];document.head.appendChild(l)})}
+function fav(){qa('link[rel~=icon],link[rel=apple-touch-icon]').forEach(function(l){l.parentNode.removeChild(l)});[['icon','32',A+'favicon-32.png'],['icon','48',A+'favicon-48.png'],['icon','192',A+'favicon-192.png'],['apple-touch-icon','180',A+'favicon-180.png']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.type='image/png';l.sizes=a[1]+'x'+a[1];l.href=a[2];document.head.appendChild(l)})}
 /* textos de menú */
 function menu(){
  qa('a').forEach(function(a){var t=a.textContent.trim();
