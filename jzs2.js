@@ -176,3 +176,23 @@ function run(){
 }
 run();setTimeout(run,1500);
 })();
+
+/* ===== jzs8 · compartir y reflow del mapa ===== */
+(function(){if(window.__jzs8)return;window.__jzs8=1;
+function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+var es=(document.documentElement.lang||'es').slice(0,2)==='es';
+function share(){var o=q('#wxp_new_share_button');if(!o||q('.jz-share'))return;
+ var li=document.createElement('li');li.className='jz-share';
+ var b=document.createElement('button');b.type='button';b.className='jz-share__btn';b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');b.innerHTML='<i class="fa fa-share-alt" aria-hidden="true"></i> '+(es?'Compartir':'Share');
+ var pop=document.createElement('div');pop.className='jz-share__pop';pop.hidden=true;
+ qa('ul a',o).forEach(function(a){var n=document.createElement('a');n.href=a.href;n.target='_blank';n.rel='noopener';var ic=q('i',a);n.innerHTML='<i class="'+(ic?ic.className:'fa fa-link')+'" aria-hidden="true"></i><span>'+(a.getAttribute('aria-label')||'').replace(/^Escr[ií]benos por /,'').replace(/^JerezSur en /,'')+'</span>';pop.appendChild(n)});
+ var cp=document.createElement('button');cp.type='button';cp.innerHTML='<i class="fa fa-link" aria-hidden="true"></i><span>'+(es?'Copiar enlace':'Copy link')+'</span>';cp.onclick=function(){var u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){q('span',cp).textContent=es?'¡Enlace copiado!':'Link copied!'},function(){window.prompt('URL',u)});setTimeout(function(){q('span',cp).textContent=es?'Copiar enlace':'Copy link'},2200)};pop.appendChild(cp);
+ li.appendChild(b);li.appendChild(pop);o.parentNode.insertBefore(li,o.nextSibling);
+ function close(){pop.hidden=true;b.setAttribute('aria-expanded','false')}
+ b.onclick=function(e){e.stopPropagation();if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(function(){});return}var h=pop.hidden;pop.hidden=!h;b.setAttribute('aria-expanded',h?'true':'false')};
+ document.addEventListener('click',function(e){if(!li.contains(e.target))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+}
+share();setTimeout(share,1200);setTimeout(share,3000);
+/* el mapa de Google se redibuja bien si cambia el ancho de ventana */
+var w0=innerWidth,t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(Math.abs(innerWidth-w0)>60){w0=innerWidth;qa('.jz-mapbox iframe').forEach(function(f){var s=f.src;f.src='about:blank';setTimeout(function(){f.src=s},30)})}},400)});
+})();

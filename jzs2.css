@@ -199,3 +199,31 @@ html.jzs2 .jz-gal__thumbs button[aria-current=true]{border-color:#2e8b2e!importa
  html.jzs2 .jz-card [class*=supHabitable],html.jzs2 li.supHabitable{font-size:13px!important}
 }
 html.jzs2 nav li.supHabitable,html.jzs2 nav li.supHabitable span{font-size:13px!important}
+
+/* ===== v2.7 · móvil + compartir ===== */
+/* el pie no debe quedar al lado de floats de la ficha */
+html.jzs2 footer.jz-foot{clear:both!important}
+html.jzs2 main,html.jzs2 #content,html.jzs2 #detalle{display:flow-root}
+html.jzs2 .jz-foot .jz-cols{clear:both;width:100%!important}
+/* captcha sin recorte */
+html.jzs2 #frmContact fieldset,html.jzs2 #frmCaptacion fieldset{width:100%!important;min-width:0!important}
+html.jzs2 .line.captcha{min-height:90px!important;height:auto!important;margin-bottom:18px!important;overflow:visible!important}
+/* checklist: barra compacta en móvil */
+@media (max-width:760px){
+ html.jzs2 .jz-chk-bar{padding:8px 12px!important;border-radius:14px!important;gap:6px!important;top:76px!important}
+ html.jzs2 .jz-chk-count{font-size:.95rem!important;margin:0!important}
+ html.jzs2 .jz-chk-prog{height:6px!important;margin:4px 0!important}
+ html.jzs2 .jz-chk-acts{display:flex!important;flex-wrap:nowrap!important;gap:8px!important}
+ html.jzs2 .jz-chk-acts .jz-btn{flex:1 1 0;min-height:40px!important;padding:6px 8px!important;font-size:.82rem!important;line-height:1.15!important;white-space:normal}
+}
+/* barra de acciones de la ficha: botones coherentes */
+html.jzs2 li.printPage>a,html.jzs2 li.calculator>a,html.jzs2 .jz-share__btn{display:inline-flex!important;align-items:center;gap:8px;height:44px;padding:0 16px!important;border:1px solid #d5dce6!important;border-radius:10px!important;background:#fff!important;color:#0a2a5c!important;font:600 .85rem/1 inherit;font-family:inherit;box-shadow:none!important;cursor:pointer;text-decoration:none}
+html.jzs2 li.printPage>a:hover,html.jzs2 li.calculator>a:hover,html.jzs2 .jz-share__btn:hover,html.jzs2 .jz-share__btn[aria-expanded=true]{background:#eef3fb!important;border-color:#053f8a!important}
+html.jzs2 li.printPage>a i,html.jzs2 li.calculator>a i,html.jzs2 .jz-share__btn i{font-size:1rem}
+html.jzs2 #wxp_new_share_button{display:none!important}
+html.jzs2 li.jz-share{position:relative;list-style:none}
+html.jzs2 .jz-share__pop{position:absolute;top:calc(100% + 8px);left:0;z-index:30;min-width:220px;background:#fff;border:1px solid #d5dce6;border-radius:14px;box-shadow:0 16px 40px rgba(10,42,92,.2);padding:6px}
+html.jzs2 .jz-share__pop[hidden]{display:none}
+html.jzs2 .jz-share__pop a,html.jzs2 .jz-share__pop button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#0a2a5c;font:600 .9rem/1 inherit;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
+html.jzs2 .jz-share__pop a:hover,html.jzs2 .jz-share__pop button:hover{background:#eef3fb}
+html.jzs2 .jz-share__pop i{width:22px;text-align:center;font-size:1.1rem}
