@@ -204,7 +204,7 @@ if(window.__jzs9||!/\bjzs2\b/.test(document.documentElement.className))return;wi
 var q=function(s,r){return(r||document).querySelector(s)},qa=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var p=location.pathname.replace(/^\/(gb|nl|de|fr|cat|pt|it)(?=\/)/,'');
-var nf=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var nf=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'});
 function eur(v){return nf.format(Math.round(v))}
 function pc(v,d){return v.toLocaleString('es-ES',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+' %'}
 function num(i,dec){var s=String(i.value).trim();if(dec)s=s.replace(',','.');else s=s.replace(/\./g,'').replace(',','.');var v=parseFloat(s);return isFinite(v)&&v>0?v:0}
