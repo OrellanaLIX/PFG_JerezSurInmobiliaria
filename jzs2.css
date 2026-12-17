@@ -165,3 +165,25 @@ html.jzs2 .jz-ab__cards article::before{content:counter(abc,decimal-leading-zero
 html.jzs2 .jz-ab__cards article h2{font-size:1.25rem!important;margin:2px 0 10px!important;border:0!important;padding:0!important}
 html.jzs2 .jz-ab__cards article p{font-size:1.02rem;line-height:1.6;margin:0}
 @media (max-width:900px){html.jzs2 .jz-ab__cards{grid-template-columns:1fr!important}html.jzs2 .jz-ab__cards article{padding:24px 20px 24px 84px!important}}
+
+/* ===== v2.4 · 17/12/2026 ===== */
+/* columna izquierda fija que se detiene al acabar el formulario */
+html.jzs2 .jz-sellcol,html.jzs2 .jz-ccol{align-self:stretch!important;min-width:0}
+html.jzs2 .jz-sellcol{grid-column:1!important;grid-row:1!important}
+html.jzs2 .jz-sellcol>.jz-sellhero{position:sticky!important;top:110px;grid-column:auto!important;grid-row:auto!important}
+html.jzs2 #contacto.jz-contact .jz-ccol{grid-column:1!important;grid-row:3!important}
+html.jzs2 #contacto.jz-contact .jz-ccol>.sucursales{position:sticky!important;top:110px;grid-column:auto!important;grid-row:auto!important}
+@media (max-width:900px){html.jzs2 .jz-sellcol>.jz-sellhero,html.jzs2 #contacto.jz-contact .jz-ccol>.sucursales{position:static!important}html.jzs2 #contacto.jz-contact .jz-ccol{grid-row:3!important}}
+/* tarjetas "por qué" 3+3 */
+html.jzs2 .jz-why__g,html.jzs2 .jz-why ul,html.jzs2 .jz-why .jz-why__grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:980px){html.jzs2 .jz-why__g,html.jzs2 .jz-why ul,html.jzs2 .jz-why .jz-why__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:620px){html.jzs2 .jz-why__g,html.jzs2 .jz-why ul,html.jzs2 .jz-why .jz-why__grid{grid-template-columns:1fr!important}}
+/* ficha: compartir limpio, sin presentación multimedia */
+html.jzs2 li.presentation,html.jzs2 #btnPresentacion{display:none!important}
+html.jzs2 #wxp_new_share_button{display:flex!important;align-items:center;gap:10px;position:static!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html.jzs2 #wxp_new_share_button>i.fa{display:none!important}
+html.jzs2 #wxp_new_share_button>i:not(.fa){font-style:normal;font-size:.9rem;font-weight:700;color:var(--az2,#0a2a5c)}
+html.jzs2 #wxp_new_share_button>ul{position:static!important;display:flex!important;flex-direction:row!important;gap:6px;opacity:1!important;visibility:visible!important;transform:none!important;height:auto!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html.jzs2 #wxp_new_share_button>ul>li{display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+html.jzs2 #wxp_new_share_button>ul>li>a{display:grid!important;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln,#dbe3f0);background:#fff;color:var(--az2,#0a2a5c);font-size:1.05rem;padding:0!important;margin:0!important}
+html.jzs2 #wxp_new_share_button>ul>li>a:hover{background:var(--az2,#0a2a5c);color:#fff}

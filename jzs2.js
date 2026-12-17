@@ -151,3 +151,18 @@ function run(){fav();menu();refAdv();etqc()}
 run();setTimeout(run,800);setTimeout(run,2500);
 gal();zona();
 })();
+
+/* ===== jzs6 · 17/12/2026 ===== */
+(function(){if(window.__jzs6)return;window.__jzs6=1;
+function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function wrap(el,cls){if(!el||el.parentNode.classList.contains(cls))return;var w=document.createElement('div');w.className=cls;el.parentNode.insertBefore(w,el);w.appendChild(el)}
+function run(){
+ wrap(q('.jz-sellhero'),'jz-sellcol');
+ var c=q('#contacto.jz-contact .sucursales');if(c)wrap(c,'jz-ccol');
+ qa('li.presentation').forEach(function(l){l.classList.add('jz-hide')});
+ /* checklists: sin referencias a consejos */
+ var mt=q('.jz-more-tips');if(mt){var h=q('h2',mt);if(h)h.textContent='Más checklists';var n=0;qa('a',mt).forEach(function(a){var t=a.textContent.trim();if(!/^checklist/i.test(t)){var card=a.closest('.jz-tip')||a;card.classList.add('jz-hide')}else{n++;var m=q('.jz-tip__m',a);if(m)m.textContent='Abrir checklist →'}});qa('.jz-tip__m',mt).forEach(function(m){if(/consejo/i.test(m.textContent))m.textContent='Abrir checklist →'});if(!n)mt.classList.add('jz-hide')}
+ qa('.breadcrumbs a[href="/blog/"],.breadcrumbs li a[href="/blog/"]').forEach(function(a){var li=a.closest('li')||a;li.classList.add('jz-hide')});
+}
+run();setTimeout(run,800);setTimeout(run,2500);
+})();
