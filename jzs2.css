@@ -102,3 +102,5 @@ html.jzs2 #contacto #frmContact fieldset{border:0;margin:0;padding:0}
 @media (max-width:900px){html.jzs2 #contacto.jz-contact{grid-template-columns:1fr}html.jzs2 #contacto .sucursales,html.jzs2 #contacto .jz-mapbox,html.jzs2 #contacto #frmContact{grid-column:1}html.jzs2 #contacto .sucursales{grid-row:2}html.jzs2 #contacto #frmContact{grid-row:3}html.jzs2 #contacto .jz-mapbox{grid-row:4}}
 /* 9 · menú de trámites */
 html.jzs2 .jz-nav .jz-sub-h{padding:10px 12px 4px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+/* utilidad */
+html.jzs2 .jz-hide{display:none!important}

@@ -31,10 +31,10 @@ var li="";g("heroL").forEach(function(x){li+="<li>"+x+"</li>"});
 var waB=q(".jz-cta .jz-btn--wa"),waH=waB?waB.getAttribute("href"):"";
 hero.innerHTML='<h1 id="jz-sell-h">'+g("heroT")+'</h1><p class="jz-lead">'+g("heroP")+'</p><ul>'+li+'</ul><div class="jz-acts"><a class="jz-btn jz-btn--pri" href="#jz-form">'+g("heroB")+' <span aria-hidden="true">→</span></a>'+(waH?'<a class="jz-btn jz-btn--sec" href="'+waH+'" target="_blank" rel="noopener">'+g("heroW")+'</a>':"")+"</div>";
 art.insertBefore(hero,art.firstChild);art.classList.add("jz-sell");frm.id="jz-form";
-qa("h1.jz-sr,h1[class*=sr]").forEach(function(e){if(!e.closest(".jz-sellhero"))e.style.display="none"});
+qa("h1.jz-sr,h1[class*=sr]").forEach(function(e){if(!e.closest(".jz-sellhero"))e.classList.add("jz-hide")});
 qa(":scope > h2, :scope > .texto",art).forEach(function(e){if(!e.closest(".jz-why")&&!e.closest(".jz-sellhero"))e.classList.add("jz-hide")});
-qa(":scope > h2",art).forEach(function(e){if(!e.closest(".jz-why")&&!e.closest(".jz-sellhero"))e.style.display="none"});
-qa(":scope > .texto",art).forEach(function(e){e.style.display="none"})}}catch(e){}
+qa(":scope > h2",art).forEach(function(e){if(!e.closest(".jz-why")&&!e.closest(".jz-sellhero"))e.classList.add("jz-hide")});
+qa(":scope > .texto",art).forEach(function(e){e.classList.add("jz-hide")})}}catch(e){}
 /* 4 · consejos: etiquetas y filtro */
 try{var list=q("#articulosBlog.jz-tips");
 if(list&&!q(".jz-tagbar")){var cards=qa(".jz-tip",list),rules=[["ck",/checklist/i],["co",/comprar|compra |hipoteca|visitar|vivienda en venta/i],["ve",/vender|vendedor|venta de/i],["al",/alquil|fianza|inquilin|arrend/i],["di",/impuest|donar|donaci|dinero|fianza|honorario|itp|irpf|plusval|gastos/i]],used={};
@@ -61,13 +61,13 @@ A.innerHTML='<section class="jz-ab__hero"><div><p class="jz-lead">'+(intro?intro
 +'<section class="jz-ab__cards" aria-label="'+(t.aboutHL||"Cómo trabajamos")+'"><article><h2>'+H[0]+"</h2>"+pp(meta)+'</article><article><h2>'+H[1]+"</h2>"+pp(alq)+'</article><article><h2>'+H[2]+"</h2>"+pp(cambia)+'</article><article><h2>'+H[3]+"</h2>"+pp(claro)+"</article></section>"
 +'<section class="jz-ab__split"><figure>'+cl(iAs)+'</figure><blockquote>'+(calma?calma.innerHTML:"")+'</blockquote></section>'
 +'<section class="jz-ab__office"><div class="jz-ab__imgs"><figure>'+cl(iOf)+'</figure><figure>'+cl(iFa)+'</figure></div><div class="jz-ab__txt"><h2>'+g("aboutOffice")+"</h2>"+(nocob?'<p class="jz-ab__big">'+nocob.innerHTML+"</p>":"")+pp(pasate)+pp(espera)+'<div class="jz-acts"><a class="jz-btn jz-btn--pri" href="'+pre+'/contact/">'+g("aboutContact")+'</a>'+(q(".jz-cta .jz-btn--wa")?'<a class="jz-btn jz-btn--wa" href="'+q(".jz-cta .jz-btn--wa").getAttribute("href")+'" target="_blank" rel="noopener">'+g("wa")+"</a>":"")+"</div></div></section>";
-txt.style.display="none";sec.appendChild(A);sec.classList.add("jz-about-page")}}}catch(e){}
+txt.classList.add("jz-hide");sec.appendChild(A);sec.classList.add("jz-about-page")}}}catch(e){}
 /* 6 · contacto */
 try{var ct=q("#contacto");
-if(ct&&!q(".jz-mapbox")){var tt=q(".texto",ct);if(tt&&/texto de contacto/i.test(tx(tt)))tt.style.display="none";
+if(ct&&!q(".jz-mapbox")){var tt=q(".texto",ct);if(tt&&/texto de contacto/i.test(tx(tt)))tt.classList.add("jz-hide");
 var mp=q("#mapa_principal",ct);
 var box=el("div","jz-mapbox");box.innerHTML='<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3199.7070567037963!2d-6.133446524360507!3d36.681543872281374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0dc6ed084fd943%3A0x584914d9e5c0d582!2sJEREZSUR%20INMOBILIARIA!5e0!3m2!1ses!2ses!4v1797504552202!5m2!1ses!2ses" title="'+g("map")+'" width="600" height="450" style="border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-if(mp){mp.style.display="none";mp.parentNode.insertBefore(box,mp.nextSibling)}else ct.appendChild(box);
+if(mp){mp.classList.add("jz-hide");mp.parentNode.insertBefore(box,mp.nextSibling)}else ct.appendChild(box);
 ct.classList.add("jz-contact");
 var suc=q(".sucursales",ct);
 if(suc&&!q(".jz-contact-acts",suc)){var wb=q(".jz-cta .jz-btn--wa"),cb=q(".jz-cta a[href^='tel:']")||q(".jz-top a[href^='tel:']");var ac=el("div","jz-contact-acts");
