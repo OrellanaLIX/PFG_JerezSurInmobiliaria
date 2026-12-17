@@ -197,3 +197,106 @@ share();setTimeout(share,1200);setTimeout(share,3000);
 /* el mapa de Google se redibuja bien si cambia el ancho de ventana */
 var w0=innerWidth,t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(Math.abs(innerWidth-w0)>60){w0=innerWidth;qa('.jz-mapbox iframe').forEach(function(f){var s=f.src;f.src='about:blank';setTimeout(function(){f.src=s},30)})}},400)});
 })();
+
+;(function(){
+/* jzs9: calculadoras dentro de los checklists + enlaces en Herramientas */
+if(window.__jzs9||!/\bjzs2\b/.test(document.documentElement.className))return;window.__jzs9=1;
+var q=function(s,r){return(r||document).querySelector(s)},qa=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var p=location.pathname.replace(/^\/(gb|nl|de|fr|cat|pt|it)(?=\/)/,'');
+var nf=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+function eur(v){return nf.format(Math.round(v))}
+function pc(v,d){return v.toLocaleString('es-ES',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+' %'}
+function num(i,dec){var s=String(i.value).trim();if(dec)s=s.replace(',','.');else s=s.replace(/\./g,'').replace(',','.');var v=parseFloat(s);return isFinite(v)&&v>0?v:0}
+var WA='34615061840',FECHA='diciembre de 2026';
+/* IRPF base del ahorro (escala estatal) */
+function irpf(g){var t=[[6000,.19],[50000,.21],[200000,.23],[300000,.27],[Infinity,.30]],pr=0,c=0;for(var k=0;k<t.length&&g>pr;k++){c+=(Math.min(g,t[k][0])-pr)*t[k][1];pr=t[k][0]}return c}
+function fld(o){var w=h('div','jz-cf'+(o.type==='chk'?' jz-cf--chk':'')+(o.wide?' jz-cf--wide':''));var lab=h('label',null,o.label);lab.setAttribute('for',o.id);var i;
+ if(o.type==='sel'){i=h('select');o.opts.forEach(function(x){var op=h('option',null,x[1]);op.value=x[0];i.appendChild(op)});i.value=o.val}
+ else if(o.type==='chk'){i=h('input');i.type='checkbox';i.checked=!!o.val}
+ else{i=h('input');i.type='text';i.setAttribute('inputmode','decimal');i.setAttribute('autocomplete','off');i.value=o.val==null?'':o.val}
+ i.id=o.id;if(o.type==='chk'){w.appendChild(i);w.appendChild(lab)}else{w.appendChild(lab);w.appendChild(i)}
+ if(o.hint){var hn=h('small','jz-cf__h',o.hint);hn.id=o.id+'-h';i.setAttribute('aria-describedby',hn.id);w.appendChild(hn)}
+ w.input=i;w.dec=o.type==='dec';w.lab=lab;return w}
+function res(out,main,rows,notes){out.textContent='';var b=h('div','jz-res__main');b.appendChild(h('span','jz-res__l',main[0]));b.appendChild(h('strong','jz-res__v',main[1]));out.appendChild(b);
+ var l=h('dl','jz-res__rows');rows.forEach(function(r){var d=h('div','jz-res__r'+(r[2]?' '+r[2]:''));d.appendChild(h('dt',null,r[0]));d.appendChild(h('dd',null,r[1]));l.appendChild(d)});out.appendChild(l);
+ (notes||[]).forEach(function(n){out.appendChild(h('p','jz-res__n'+(n[0]==='!'?' warn':''),n[0]==='!'?n.slice(1):n))})}
+function calc(id,title,intro,fields,run,wa){
+ var s=h('section','jz-calc');s.id=id;s.setAttribute('aria-labelledby',id+'-t');var t=h('h3',null,title);t.id=id+'-t';s.appendChild(t);s.appendChild(h('p','jz-calc__i',intro));
+ var g=h('div','jz-calc__g'),F={};fields.forEach(function(o){o.id=id+'-'+o.k;var f=fld(o);F[o.k]=f;g.appendChild(f)});s.appendChild(g);
+ var out=h('div','jz-calc__o');out.setAttribute('role','status');out.setAttribute('aria-live','polite');s.appendChild(out);
+ var ft=h('div','jz-calc__f');ft.appendChild(h('p','jz-calc__d','Cálculo orientativo y sin valor legal. Datos fiscales de Andalucía revisados en '+FECHA+'; pueden cambiar.'));
+ var a=h('a','jz-btn jz-btn--wa','Cuéntanos tu caso por WhatsApp');a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(wa);ft.appendChild(a);s.appendChild(ft);
+ function v(k){var f=F[k],i=f.input;if(i.type==='checkbox')return i.checked;if(i.tagName==='SELECT')return i.value;return num(i,f.dec)}
+ function upd(){run(v,out,F)}s.addEventListener('input',upd);s.addEventListener('change',upd);upd();return s}
+var C={};
+C.gastos=function(){return calc('jz-c-gastos','Calculadora de gastos de compra','Impuestos, notaría, registro y gestoría: cuánto dinero necesitas tener, además de la hipoteca.',[
+ {k:'tipo',type:'sel',label:'Tipo de vivienda',val:'u',opts:[['u','Segunda mano (ITP)'],['n','Obra nueva (IVA + AJD)']]},
+ {k:'precio',type:'eur',label:'Precio de compra (€)',val:'150000',hint:'En obra nueva, precio sin IVA.'},
+ {k:'hab',type:'chk',label:'Será mi vivienda habitual',val:true},
+ {k:'esp',type:'sel',label:'Situación del comprador',val:'0',opts:[['0','Ninguna especial'],['j','Menor de 35 años'],['f','Familia numerosa o discapacidad (≥ 33 %)']]},
+ {k:'hip',type:'eur',label:'Hipoteca que pedirás (€)',val:'120000',hint:'Pon 0 si pagas al contado.'},
+ {k:'not',type:'eur',label:'Notaría (€)',val:'800',hint:'Estimación media; ajusta con tu presupuesto.'},
+ {k:'reg',type:'eur',label:'Registro de la propiedad (€)',val:'600',hint:'Estimación media.'},
+ {k:'ges',type:'eur',label:'Gestoría (€)',val:'400',hint:'Estimación media.'},
+ {k:'tas',type:'eur',label:'Tasación (€)',val:'400',hint:'Solo si hay hipoteca.'}
+ ],function(v,out,F){
+  var nueva=v('tipo')==='n',P=v('precio'),hab=v('hab'),esp=v('esp'),hip=Math.min(v('hip'),P);
+  F.precio.lab.textContent=nueva?'Precio de compra sin IVA (€)':'Precio de compra (€)';
+  var itp=7,aj=1.2,why='tipo general';
+  if(hab){if(esp==='j'&&P<=150000){itp=3.5;aj=.3;why='menor de 35 años, vivienda habitual hasta 150.000 €'}
+   else if(esp==='f'&&P<=250000){itp=3.5;aj=.1;why='familia numerosa o discapacidad, vivienda habitual hasta 250.000 €'}
+   else if(P<=150000){itp=6;why='vivienda habitual hasta 150.000 €'}}
+  var imp,rows=[],iva=0;
+  if(nueva){iva=P*.10;var ajd=P*aj/100;imp=iva+ajd;rows.push(['IVA (10 %)',eur(iva)],['Actos jurídicos documentados ('+pc(aj,1)+')',eur(ajd)])}
+  else{imp=P*itp/100;rows.push(['ITP ('+pc(itp,1)+')',eur(imp)])}
+  var ot=v('not')+v('reg')+v('ges'),tas=hip>0?v('tas'):0;
+  rows.push(['Notaría, registro y gestoría',eur(ot)]);if(tas)rows.push(['Tasación',eur(tas)]);
+  var tot=imp+ot+tas;rows.push(['Total de gastos',eur(tot),'tot'],['Gastos sobre el precio',pc(P?tot/P*100:0,1)]);
+  var precioFinal=P+iva,efec=precioFinal-hip+(tot-iva);
+  rows.push(['Precio'+(nueva?' con IVA':''),eur(precioFinal)],['Hipoteca',eur(hip)]);
+  var notes=[(nueva?'Obra nueva: ':'Segunda mano: ')+(nueva?'IVA 10 % y AJD '+pc(aj,1):'ITP '+pc(itp,1))+' ('+why+').'];
+  if(hip>P*.8&&P>0)notes.unshift('!Los bancos suelen financiar hasta el 80 % del valor de tasación: pedir más puede ser difícil.');
+  notes.push('Los tipos reducidos exigen requisitos (edad, vivienda habitual, límite de valor…) que debe confirmar una gestoría. Con hipoteca, el banco paga hoy la notaría y el registro de la hipoteca; tú pagas la tasación.');
+  res(out,['Dinero que necesitas tener ahorrado',eur(Math.max(efec,0))],rows,notes)},
+ 'Hola, he usado la calculadora de gastos de compra de jerezsur.com y me gustaría consultar mi caso.')};
+C.hipoteca=function(){return calc('jz-c-hipoteca','Calculadora de hipoteca','Calcula la cuota mensual y si encaja con tus ingresos.',[
+ {k:'precio',type:'eur',label:'Precio de la vivienda (€)',val:'150000'},
+ {k:'ent',type:'eur',label:'Ahorro que aportas (€)',val:'30000',hint:'Entrada sin contar los gastos de compra.'},
+ {k:'plazo',type:'dec',label:'Plazo (años)',val:'25'},
+ {k:'tin',type:'dec',label:'Interés anual (%)',val:'3',hint:'Pon el de tu oferta; 3 % es solo un ejemplo.'},
+ {k:'ing',type:'eur',label:'Ingresos netos mensuales del hogar (€)',val:'',hint:'Opcional: para ver tu nivel de endeudamiento.',wide:true}
+ ],function(v,out){
+  var P=v('precio'),cap=Math.max(P-v('ent'),0),y=Math.min(Math.max(v('plazo'),0),40),n=y*12,i=v('tin')/1200;
+  if(!P||!n){res(out,['Cuota mensual','—'],[],['Indica el precio y el plazo.']);return}
+  var c=i?cap*i/(1-Math.pow(1+i,-n)):cap/n,tot=c*n,rows=[['Importe a financiar',eur(cap)],['Porcentaje financiado',pc(cap/P*100,0)],['Intereses totales',eur(tot-cap)],['Total a devolver',eur(tot),'tot']],notes=[];
+  var ing=v('ing');if(ing){var r=c/ing*100;rows.push(['Cuota sobre tus ingresos',pc(r,0)]);
+   notes.push(r>35?'!La cuota supera el 35 % de tus ingresos, el límite que se suele recomendar.':'La cuota queda dentro del 35 % de ingresos que se suele recomendar.')}
+  if(cap/P>.8)notes.unshift('!Financias más del 80 %: los bancos suelen financiar hasta ese porcentaje del valor de tasación.');
+  notes.push('Cuota constante con interés fijo. Un interés variable o las comisiones y seguros de tu oferta cambian el resultado.');
+  res(out,['Cuota mensual',eur(c)],rows,notes)},
+ 'Hola, he usado la calculadora de hipoteca de jerezsur.com y me gustaría consultar mi caso.')};
+C.venta=function(){return calc('jz-c-venta','¿Cuánto me queda al vender?','Descuenta hipoteca, gastos e IRPF del precio de venta.',[
+ {k:'venta',type:'eur',label:'Precio de venta (€)',val:'200000'},
+ {k:'compra',type:'eur',label:'Precio al que compraste (€)',val:'120000',hint:'Según la escritura.'},
+ {k:'gc',type:'eur',label:'Gastos de compra y obras de mejora (€)',val:'',hint:'Impuestos, notaría, registro y reformas que mejoraron la casa.'},
+ {k:'gv',type:'eur',label:'Gastos de venta (€)',val:'',hint:'Honorarios de agencia con IVA, plusvalía municipal, certificado energético…'},
+ {k:'hip',type:'eur',label:'Hipoteca pendiente (€)',val:''},
+ {k:'canc',type:'eur',label:'Gastos de cancelar la hipoteca (€)',val:''},
+ {k:'ex',type:'chk',label:'Estoy exento de IRPF: es mi vivienda habitual y reinvierto todo en otra, o tengo 65 años o más',val:false}
+ ],function(v,out){
+  var V=v('venta'),gan=V-v('gv')-(v('compra')+v('gc')),tax=v('ex')?0:irpf(Math.max(gan,0)),net=V-v('hip')-v('canc')-v('gv')-tax;
+  var rows=[['Precio de venta',eur(V)],['Hipoteca pendiente',eur(v('hip'))],['Gastos de venta y cancelación',eur(v('gv')+v('canc'))],['Ganancia patrimonial',eur(Math.max(gan,0))],['IRPF estimado',eur(tax),'tot']];
+  var notes=['El IRPF se paga en la Renta del año siguiente a la venta, sobre la ganancia (venta menos compra y gastos), con la escala del ahorro del 19 % al 30 %.',
+   'Si conoces la plusvalía municipal de tu ayuntamiento, súmala en gastos de venta. Si compraste antes de 1995 hay coeficientes reductores que no se aplican aquí. La exención por reinversión es parcial si no reinviertes todo.'];
+  if(gan<=0&&V)notes.unshift('Sin ganancia patrimonial no hay IRPF.');
+  res(out,['Te quedaría en mano (estimado)',eur(net)],rows,notes)},
+ 'Hola, he usado la calculadora de venta de jerezsur.com y me gustaría consultar mi caso.')};
+var PAGES={'/blog/checklist-documentos-hipoteca/':['hipoteca','gastos'],'/blog/checklist-visitar-piso/':['gastos','hipoteca'],'/blog/checklist-papeles-vender-casa/':['venta']};
+var host=q('.jz-checklist'),list=PAGES[p];
+if(host&&list&&!q('.jz-calcs')){var box=h('section','jz-calcs');box.id='jz-calcs';var t=h('h2',null,'Calculadoras');box.appendChild(t);list.forEach(function(k){box.appendChild(C[k]())});host.parentNode.insertBefore(box,host.nextSibling);
+ if(location.hash&&q(location.hash))setTimeout(function(){q(location.hash).scrollIntoView()},120)}
+/* enlaces en el menú Herramientas */
+qa('.jz-nav a[href$="/blog/checklist-visitar-piso/"]').forEach(function(a){var li=a.parentNode,ul=li.parentNode;if(q('a[href*="#jz-c-"]',ul))return;var after=li;
+ [['Calculadora de hipoteca','/blog/checklist-documentos-hipoteca/#jz-c-hipoteca'],['Calculadora de gastos de compra','/blog/checklist-documentos-hipoteca/#jz-c-gastos'],['¿Cuánto me queda al vender?','/blog/checklist-papeles-vender-casa/#jz-c-venta']].forEach(function(x){var n=h('li'),l=h('a',null,x[0]);l.href=x[1];n.appendChild(l);ul.insertBefore(n,after.nextSibling);after=n})});
+})();
