@@ -82,6 +82,7 @@ function rgb(s){return (s.match(/[\d.]+/g)||[]).slice(0,3).map(Number)}
 function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
 function fix(){
  document.querySelectorAll('.jz-tag').forEach(function(t){var cs=getComputedStyle(t),f=rgb(cs.color),b=rgb(cs.backgroundColor);if(f.length<3||b.length<3)return;if(cr(f,b)<4.5){var d=[10,42,92],w=[255,255,255];t.style.setProperty('color',cr(d,b)>=cr(w,b)?'#0a2a5c':'#fff','important')}});
+ document.querySelectorAll('.labelCheckbox').forEach(function(w,n){var i=w.querySelector('input'),l=w.querySelector('label');if(i&&l&&!l.htmlFor){if(!i.id)i.id='jzc-'+(i.name||'x')+'-'+n;l.htmlFor=i.id}});
  document.querySelectorAll('input:not([type=hidden]):not([type=submit]),select,textarea').forEach(function(i){if((i.labels&&i.labels.length)||i.getAttribute('aria-label'))return;var p=i.closest('li,.line,label,div'),t=(p&&p.textContent||i.placeholder||i.name||'').replace(/\s+/g,' ').trim().slice(0,60);if(t)i.setAttribute('aria-label',t)});
  document.querySelectorAll('img:not([alt])').forEach(function(i){i.setAttribute('alt','')});
 }
