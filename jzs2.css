@@ -187,3 +187,15 @@ html.jzs2 #wxp_new_share_button>ul{position:static!important;display:flex!import
 html.jzs2 #wxp_new_share_button>ul>li{display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
 html.jzs2 #wxp_new_share_button>ul>li>a{display:grid!important;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln,#dbe3f0);background:#fff;color:var(--az2,#0a2a5c);font-size:1.05rem;padding:0!important;margin:0!important}
 html.jzs2 #wxp_new_share_button>ul>li>a:hover{background:var(--az2,#0a2a5c);color:#fff}
+
+/* ===== v2.5 · auditoría móvil ===== */
+html.jzs2 article.headerResults{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important;margin-bottom:8px}
+html.jzs2 .breadcrumbs li{height:auto!important;line-height:1.35!important;padding-top:4px!important;padding-bottom:4px!important}
+html.jzs2 .jz-gal__thumbs button{border:3px solid transparent!important;background:#eef3fb!important;box-shadow:none!important}
+html.jzs2 .jz-gal__thumbs button[aria-current=true]{border-color:#2e8b2e!important}
+@media (max-width:760px){
+ html.jzs2 footer a{display:inline-block;padding:11px 4px;min-height:44px;font-size:14px!important}
+ html.jzs2 footer p,html.jzs2 footer li{font-size:14px!important}
+ html.jzs2 .jz-card [class*=supHabitable],html.jzs2 li.supHabitable{font-size:13px!important}
+}
+html.jzs2 nav li.supHabitable,html.jzs2 nav li.supHabitable span{font-size:13px!important}
